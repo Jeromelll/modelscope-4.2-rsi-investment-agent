@@ -1,0 +1,36 @@
+[
+  {
+    "card_id": "M1-01",
+    "regime": "range",
+    "scope": "global",
+    "condition": {
+      "feature": "rel_bench_20",
+      "op": ">",
+      "value": 0.03
+    },
+    "action": "prefer_long",
+    "strength": 0.2226,
+    "support": 31,
+    "win_rate": 0.6452,
+    "evidence_window": "evolution",
+    "text": "range 市场下「相对基准超额>3%」在演化窗口出现 31 次，跟随该信号胜率 65%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-02",
+    "regime": "range",
+    "scope": "global",
+    "condition": {
+      "feature": "rel_bench_20",
+      "op": "<",
+      "value": -0.03
+    },
+    "action": "avoid_long",
+    "strength": 0.2276,
+    "support": 29,
+    "win_rate": 0.3448,
+    "evidence_window": "evolution",
+    "text": "range 市场下「相对基准超额<-3%」在演化窗口出现 29 次，跟随该信号胜率 34%，故逆向修正。",
+    "version_added": "v1"
+  }
+]

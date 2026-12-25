@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>RSI 股票投研智能体 · 课题 4.2 演示</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:0;background:#f6f7fb;color:#1c1d21}
+header{background:linear-gradient(90deg,#624AFF,#36CED0);color:#fff;padding:28px 32px}
+main{max-width:1080px;margin:0 auto;padding:24px 32px 64px}
+h2{margin-top:36px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{border:1px solid #e6e8f0;padding:6px 8px;text-align:right}
+th:first-child,td:first-child,th.thesis,td.thesis{text-align:left}
+th{background:#eef0fb}
+.card{background:#fff;border:1px solid #e6e8f0;border-radius:8px;padding:12px 16px;margin:12px 0}
+.legend-item{margin-right:16px;font-size:13px}
+.legend-item i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.note{color:#666;font-size:12px}
+.thesis{max-width:420px;white-space:normal}
+</style></head>
+<body>
+<header>
+<h1>RSI 股票投研智能体 · 课题 4.2 演示</h1>
+<p>运行 ID：mvp-qwen05b ｜ 留出测试窗口 2025-01-01 ~ 2025-12-31</p>
+</header>
+<main>
+<p class="note">仅用于学术科研与开源评测，不构成任何投资建议。 数据来自公开免费行情接口；模型为本地开源 Qwen（零 API 费用）。</p>
+<h2>留出窗口净值曲线（各配置）</h2>
+<div class="card">
+<div><span class="legend-item"><i style="background:#624AFF"></i>rule_baseline</span><span class="legend-item"><i style="background:#36CED0"></i>llm_no_update</span><span class="legend-item"><i style="background:#E8833A"></i>single_turn_reflection</span><span class="legend-item"><i style="background:#B23A48"></i>rsi_full</span><span class="legend-item"><i style="background:#4C9F70"></i>rsi_no_memory</span><span class="legend-item"><i style="background:#8A6FDF"></i>rsi_no_skill</span><span class="legend-item"><i style="background:#2F6F9F"></i>rsi_no_feedback</span></div>
+<svg width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="净值曲线">
+<rect x="0" y="0" width="900" height="380" fill="#fff"/>
+<line x1="50" y1="330" x2="850" y2="330" stroke="#ccd" />
+<line x1="50" y1="50" x2="50" y2="330" stroke="#ccd" />
+<polyline fill="none" stroke="#624AFF" stroke-width="2" points="50.0,282.6 84.8,280.1 119.6,254.3 154.3,281.3 189.1,259.3 223.9,263.3 258.7,263.3 293.5,270.7 328.3,262.4 363.0,287.6 397.8,325.8 432.6,313.2 467.4,281.3 502.2,268.0 537.0,239.0 571.7,193.3 606.5,125.4 641.3,86.4 676.1,123.0 710.9,80.3 745.7,67.8 780.4,108.9 815.2,109.0 850.0,124.5" /><polyline fill="none" stroke="#36CED0" stroke-width="2" points="50.0,278.8 84.8,278.8 119.6,278.8 154.3,278.8 189.1,284.2 223.9,290.9 258.7,290.9 293.5,290.9 328.3,292.1 363.0,308.6 397.8,330.0 432.6,330.0 467.4,299.5 502.2,299.5 537.0,299.5 571.7,299.5 606.5,85.9 641.3,96.6 676.1,125.6 710.9,131.1 745.7,134.4 780.4,162.2 815.2,163.1 850.0,148.5" /><polyline fill="none" stroke="#E8833A" stroke-width="2" points="50.0,285.5 84.8,278.3 119.6,252.5 154.3,279.6 189.1,257.5 223.9,251.1 258.7,214.0 293.5,217.0 328.3,208.1 363.0,235.7 397.8,255.2 432.6,230.8 467.4,203.1 502.2,188.0 537.0,176.3 571.7,132.6 606.5,104.9 641.3,60.2 676.1,98.1 710.9,54.0 745.7,50.0 780.4,85.4 815.2,83.3 850.0,93.1" /><polyline fill="none" stroke="#B23A48" stroke-width="2" points="50.0,278.8 84.8,278.8 119.6,278.8 154.3,278.8 189.1,284.2 223.9,290.9 258.7,290.9 293.5,290.9 328.3,292.1 363.0,308.6 397.8,330.0 432.6,330.0 467.4,299.5 502.2,299.5 537.0,299.5 571.7,299.5 606.5,85.9 641.3,96.6 676.1,125.6 710.9,131.1 745.7,134.4 780.4,162.2 815.2,163.1 850.0,148.5" /><polyline fill="none" stroke="#4C9F70" stroke-width="2" points="50.0,278.8 84.8,278.8 119.6,278.8 154.3,278.8 189.1,284.2 223.9,290.9 258.7,290.9 293.5,290.9 328.3,292.1 363.0,308.6 397.8,330.0 432.6,330.0 467.4,299.5 502.2,299.5 537.0,299.5 571.7,299.5 606.5,85.9 641.3,96.6 676.1,125.6 710.9,131.1 745.7,134.4 780.4,162.2 815.2,163.1 850.0,148.5" /><polyline fill="none" stroke="#8A6FDF" stroke-width="2" points="50.0,278.8 84.8,278.8 119.6,278.8 154.3,278.8 189.1,284.2 223.9,290.9 258.7,290.9 293.5,290.9 328.3,292.1 363.0,308.6 397.8,330.0 432.6,330.0 467.4,299.5 502.2,299.5 537.0,299.5 571.7,299.5 606.5,85.9 641.3,96.6 676.1,125.6 710.9,131.1 745.7,134.4 780.4,162.2 815.2,163.1 850.0,148.5" /><polyline fill="none" stroke="#2F6F9F" stroke-width="2" points="50.0,278.8 84.8,278.8 119.6,278.8 154.3,278.8 189.1,284.2 223.9,290.9 258.7,290.9 293.5,290.9 328.3,292.1 363.0,308.6 397.8,330.0 432.6,330.0 467.4,299.5 502.2,299.5 537.0,299.5 571.7,299.5 606.5,85.9 641.3,96.6 676.1,125.6 710.9,131.1 745.7,134.4 780.4,162.2 815.2,163.1 850.0,148.5" />
+<text x="50" y="348" font-size="11" fill="#666">2025-01-02</text>
+<text x="780" y="348" font-size="11" fill="#666">2025-12-15</text>
+<text x="8" y="50" font-size="11" fill="#666">1.417</text>
+<text x="8" y="330" font-size="11" fill="#666">0.907</text>
+</svg>
+</div>
+<h2>留出窗口指标对比</h2>
+<table><thead><tr><th>配置</th><th>样本数</th><th>方向准确率</th><th>IC</th><th>RankIC</th><th>年化收益</th><th>夏普</th><th>最大回撤</th><th>过程分</th></tr></thead>
+<tbody><tr><td>rule_baseline</td><td>277</td><td>57.40%</td><td>0.0913</td><td>0.0938</td><td>68.36%</td><td>1.76</td><td>-12.48%</td><td>0.7013</td></tr><tr><td>llm_no_update</td><td>277</td><td>52.73%</td><td>0.0789</td><td>0.0575</td><td>56.51%</td><td>0.97</td><td>-10.42%</td><td>0.8779</td></tr><tr><td>single_turn_reflection</td><td>277</td><td>42.67%</td><td>0.0642</td><td>0.0854</td><td>84.50%</td><td>2.41</td><td>-7.61%</td><td>0.8572</td></tr><tr><td>rsi_full</td><td>277</td><td>52.73%</td><td>0.0789</td><td>0.0575</td><td>56.51%</td><td>0.97</td><td>-10.42%</td><td>0.8779</td></tr><tr><td>rsi_no_memory</td><td>277</td><td>52.73%</td><td>0.0789</td><td>0.0575</td><td>56.51%</td><td>0.97</td><td>-10.42%</td><td>0.8779</td></tr><tr><td>rsi_no_skill</td><td>277</td><td>52.73%</td><td>0.0789</td><td>0.0575</td><td>56.51%</td><td>0.97</td><td>-10.42%</td><td>0.8779</td></tr><tr><td>rsi_no_feedback</td><td>277</td><td>52.73%</td><td>0.0789</td><td>0.0575</td><td>56.51%</td><td>0.97</td><td>-10.42%</td><td>0.8779</td></tr></tbody></table>
+<h2>RSI 演化与验证门决策</h2>
+<div class='card'><h3>rsi_full</h3><p>变体 full｜接纳 []｜回滚 [1, 2, 3]</p><ul><li>第 1 轮：回滚 — 过程分退化 -0.0878 → 回滚</li><li>第 2 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li><li>第 3 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li></ul></div><div class='card'><h3>rsi_no_memory</h3><p>变体 no_memory｜接纳 []｜回滚 [1, 2, 3]</p><ul><li>第 1 轮：回滚 — 过程分退化 -0.0420 → 回滚</li><li>第 2 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li><li>第 3 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li></ul></div><div class='card'><h3>rsi_no_skill</h3><p>变体 no_skill｜接纳 []｜回滚 [1, 2, 3]</p><ul><li>第 1 轮：回滚 — 过程分退化 -0.0480 → 回滚</li><li>第 2 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li><li>第 3 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li></ul></div><div class='card'><h3>rsi_no_feedback</h3><p>变体 no_feedback｜接纳 []｜回滚 [1, 2, 3]</p><ul><li>第 1 轮：回滚 — 过程分退化 -0.0390 → 回滚</li><li>第 2 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li><li>第 3 轮：回滚 — 当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估</li></ul></div>
+<h2>预测样例（留出窗口）</h2>
+<table><thead><tr><th>时间截点</th><th>标的</th><th>板块</th><th>方向</th><th>score</th><th>技能版本</th><th class="thesis">推理链</th></tr></thead>
+<tbody><tr><td>2025-01-02</td><td>sh688981</td><td>科技</td><td>1</td><td>0.1371</td><td>v0</td><td class='thesis'>down 市场下 偏多，主导特征 rel_bench_20/mom5/mom60。</td></tr><tr><td>2025-01-02</td><td>sz002475</td><td>科技</td><td>-1</td><td>-0.2917</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom5/mom60/ma20_gap。</td></tr><tr><td>2025-01-02</td><td>sh603501</td><td>科技</td><td>0</td><td>-0.0133</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 rel_bench_20/mom60/mom20。</td></tr><tr><td>2025-01-02</td><td>sz000725</td><td>科技</td><td>-1</td><td>-0.1593</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom5/rel_bench_20/ma20_gap。</td></tr><tr><td>2025-01-02</td><td>sz300750</td><td>新能源</td><td>0</td><td>0.0194</td><td>v0</td><td class='thesis'>down 市场下 偏多，主导特征 rel_sector_20/mom5/rel_bench_20。</td></tr><tr><td>2025-01-02</td><td>sz002594</td><td>新能源</td><td>-1</td><td>-0.3407</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom60/mom5/mom20。</td></tr><tr><td>2025-01-02</td><td>sh601012</td><td>新能源</td><td>-1</td><td>-0.7937</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom20/rel_bench_20/mom5。</td></tr><tr><td>2025-01-02</td><td>sz300274</td><td>新能源</td><td>-1</td><td>-0.7931</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom20/mom60/rel_bench_20。</td></tr><tr><td>2025-01-02</td><td>sh600519</td><td>消费</td><td>-1</td><td>-0.2495</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom5/mom60/ma20_gap。</td></tr><tr><td>2025-01-02</td><td>sz000858</td><td>消费</td><td>-1</td><td>-0.5780</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom20/mom5/rel_bench_20。</td></tr><tr><td>2025-01-02</td><td>sh600887</td><td>消费</td><td>1</td><td>0.2804</td><td>v0</td><td class='thesis'>down 市场下 偏多，主导特征 rel_bench_20/mom60/rel_sector_20。</td></tr><tr><td>2025-01-02</td><td>sh603288</td><td>消费</td><td>-1</td><td>-0.3229</td><td>v0</td><td class='thesis'>down 市场下 偏空，主导特征 mom5/mom20/ma20_gap。</td></tr></tbody></table>
+<p class="note">仅用于学术科研与开源评测，不构成任何投资建议。</p>
+</main></body></html>

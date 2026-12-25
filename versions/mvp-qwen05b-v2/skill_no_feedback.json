@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "parent": "v0",
+  "weights": {
+    "mom5": 0.0262,
+    "mom20": 0.2314,
+    "mom60": 0.093,
+    "ma20_gap": 0.094,
+    "ma60_gap": 0.1275,
+    "rel_bench_20": 0.1969,
+    "rel_sector_20": 0.0925,
+    "rsi14": 0.0497,
+    "dd20": -0.0269
+  },
+  "regime_multipliers": {},
+  "flat_threshold": 0.12,
+  "notes": [
+    "v0 基线：动量 + 相对强弱为主，RSI 仅作小幅均值回复修正。",
+    "第 1 轮候选：随机扰动（无误差归因，seed=42）"
+  ]
+}

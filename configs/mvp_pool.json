@@ -1,0 +1,90 @@
+{
+  "benchmark": {
+    "symbol": "sh000300",
+    "name": "沪深300"
+  },
+  "sectors": {
+    "科技": [
+      {
+        "symbol": "sh688981",
+        "name": "中芯国际"
+      },
+      {
+        "symbol": "sz002475",
+        "name": "立讯精密"
+      },
+      {
+        "symbol": "sh603501",
+        "name": "韦尔股份"
+      },
+      {
+        "symbol": "sz000725",
+        "name": "京东方A"
+      }
+    ],
+    "新能源": [
+      {
+        "symbol": "sz300750",
+        "name": "宁德时代"
+      },
+      {
+        "symbol": "sz002594",
+        "name": "比亚迪"
+      },
+      {
+        "symbol": "sh601012",
+        "name": "隆基绿能"
+      },
+      {
+        "symbol": "sz300274",
+        "name": "阳光电源"
+      }
+    ],
+    "消费": [
+      {
+        "symbol": "sh600519",
+        "name": "贵州茅台"
+      },
+      {
+        "symbol": "sz000858",
+        "name": "五粮液"
+      },
+      {
+        "symbol": "sh600887",
+        "name": "伊利股份"
+      },
+      {
+        "symbol": "sh603288",
+        "name": "海天味业"
+      }
+    ]
+  },
+  "windows": {
+    "data_start": "2023-06-01",
+    "data_end": "2025-12-31",
+    "evolution_start": "2024-03-01",
+    "evolution_end": "2024-09-30",
+    "validation_start": "2024-10-08",
+    "validation_end": "2024-12-31",
+    "test_start": "2025-01-01",
+    "test_end": "2025-12-31",
+    "horizon_days": 5,
+    "rebalance_step": 5
+  },
+  "budget": {
+    "max_context_tokens": 1500,
+    "max_completion_tokens": 90,
+    "max_llm_calls_per_date": 24,
+    "temperature": 0.0,
+    "seed": 42,
+    "transaction_cost_bps": 10,
+    "frequency_penalty": 0.4
+  },
+  "gate": {
+    "margin": 0.03,
+    "dir_tolerance": 0.02,
+    "dd_tolerance": 0.02,
+    "process_floor": 0.5,
+    "stability_min_win_rate": 0.6
+  }
+}

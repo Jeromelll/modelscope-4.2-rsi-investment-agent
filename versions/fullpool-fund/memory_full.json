@@ -1,0 +1,155 @@
+[
+  {
+    "card_id": "M1-01",
+    "regime": "down",
+    "scope": "global",
+    "condition": {
+      "feature": "mom20",
+      "op": "<",
+      "value": -0.08
+    },
+    "action": "prefer_long",
+    "strength": 0.2333,
+    "support": 24,
+    "win_rate": 0.6667,
+    "evidence_window": "evolution",
+    "text": "down 市场下「20日动量<-8%」在演化窗口出现 24 次，跟随该信号胜率 67%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-02",
+    "regime": "down",
+    "scope": "global",
+    "condition": {
+      "feature": "rel_bench_20",
+      "op": "<",
+      "value": -0.03
+    },
+    "action": "prefer_long",
+    "strength": 0.2215,
+    "support": 28,
+    "win_rate": 0.6429,
+    "evidence_window": "evolution",
+    "text": "down 市场下「相对基准超额<-3%」在演化窗口出现 28 次，跟随该信号胜率 64%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-03",
+    "regime": "down",
+    "scope": "global",
+    "condition": {
+      "feature": "dd20",
+      "op": "<",
+      "value": -0.08
+    },
+    "action": "prefer_long",
+    "strength": 0.2158,
+    "support": 38,
+    "win_rate": 0.6316,
+    "evidence_window": "evolution",
+    "text": "down 市场下「距20日高点回撤>8%」在演化窗口出现 38 次，跟随该信号胜率 63%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-04",
+    "regime": "range",
+    "scope": "global",
+    "condition": {
+      "feature": "mom20",
+      "op": ">",
+      "value": 0.08
+    },
+    "action": "prefer_long",
+    "strength": 0.2,
+    "support": 20,
+    "win_rate": 0.6,
+    "evidence_window": "evolution",
+    "text": "range 市场下「20日动量>8%」在演化窗口出现 20 次，跟随该信号胜率 60%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-05",
+    "regime": "range",
+    "scope": "global",
+    "condition": {
+      "feature": "rel_bench_20",
+      "op": ">",
+      "value": 0.03
+    },
+    "action": "prefer_long",
+    "strength": 0.2302,
+    "support": 53,
+    "win_rate": 0.6604,
+    "evidence_window": "evolution",
+    "text": "range 市场下「相对基准超额>3%」在演化窗口出现 53 次，跟随该信号胜率 66%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-06",
+    "regime": "up",
+    "scope": "global",
+    "condition": {
+      "feature": "mom20",
+      "op": ">",
+      "value": 0.08
+    },
+    "action": "avoid_long",
+    "strength": 0.2044,
+    "support": 23,
+    "win_rate": 0.3913,
+    "evidence_window": "evolution",
+    "text": "up 市场下「20日动量>8%」在演化窗口出现 23 次，跟随该信号胜率 39%，故逆向修正。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-07",
+    "regime": "up",
+    "scope": "global",
+    "condition": {
+      "feature": "rel_bench_20",
+      "op": ">",
+      "value": 0.03
+    },
+    "action": "avoid_long",
+    "strength": 0.2044,
+    "support": 23,
+    "win_rate": 0.3913,
+    "evidence_window": "evolution",
+    "text": "up 市场下「相对基准超额>3%」在演化窗口出现 23 次，跟随该信号胜率 39%，故逆向修正。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-08",
+    "regime": "up",
+    "scope": "global",
+    "condition": {
+      "feature": "rel_bench_20",
+      "op": "<",
+      "value": -0.03
+    },
+    "action": "prefer_long",
+    "strength": 0.2182,
+    "support": 22,
+    "win_rate": 0.6364,
+    "evidence_window": "evolution",
+    "text": "up 市场下「相对基准超额<-3%」在演化窗口出现 22 次，跟随该信号胜率 64%，故顺势加分。",
+    "version_added": "v1"
+  },
+  {
+    "card_id": "M1-09",
+    "regime": "up",
+    "scope": "global",
+    "condition": {
+      "feature": "vol20",
+      "op": ">",
+      "value": 0.4
+    },
+    "action": "avoid_long",
+    "strength": 0.2333,
+    "support": 24,
+    "win_rate": 0.6667,
+    "evidence_window": "evolution",
+    "text": "up 市场下「20日年化波动>40%」在演化窗口出现 24 次，跟随该信号胜率 67%，故顺势加分。",
+    "version_added": "v1"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "version": "v0",
+  "parent": null,
+  "weights": {
+    "mom5": 0.1,
+    "mom20": 0.2,
+    "mom60": 0.15,
+    "ma20_gap": 0.1,
+    "ma60_gap": 0.1,
+    "rel_bench_20": 0.15,
+    "rel_sector_20": 0.1,
+    "rsi14": 0.05,
+    "dd20": 0.05
+  },
+  "regime_multipliers": {},
+  "flat_threshold": 0.12,
+  "notes": [
+    "v0 基线：动量 + 相对强弱为主，RSI 仅作小幅均值回复修正。"
+  ]
+}

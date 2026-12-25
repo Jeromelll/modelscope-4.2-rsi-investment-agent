@@ -1,0 +1,4258 @@
+{
+  "run_id": "mvp-qwen05b",
+  "generated_at": "2026-12-25T16:52:03",
+  "config": {
+    "pool_summary": {
+      "n_sectors": 3,
+      "n_stocks": 12,
+      "benchmark": "沪深300"
+    },
+    "windows": {
+      "data_start": "2023-06-01",
+      "data_end": "2025-12-31",
+      "evolution_start": "2024-03-01",
+      "evolution_end": "2024-09-30",
+      "validation_start": "2024-10-08",
+      "validation_end": "2024-12-31",
+      "test_start": "2025-01-01",
+      "test_end": "2025-12-31",
+      "horizon_days": 5,
+      "rebalance_step": 10
+    },
+    "budget": {
+      "max_context_tokens": 1500,
+      "max_completion_tokens": 90,
+      "max_llm_calls_per_date": 24,
+      "temperature": 0.0,
+      "seed": 42,
+      "transaction_cost_bps": 10,
+      "frequency_penalty": 0.4
+    }
+  },
+  "agent": {
+    "mode": "hybrid",
+    "w_skill": 0.6,
+    "w_llm": 0.4
+  },
+  "config_order": [
+    "rule_baseline",
+    "llm_no_update",
+    "single_turn_reflection",
+    "rsi_full",
+    "rsi_no_memory",
+    "rsi_no_skill",
+    "rsi_no_feedback"
+  ],
+  "test_metrics": {
+    "rule_baseline": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.574,
+      "ic_mean": 0.0913,
+      "rank_ic_mean": 0.0938,
+      "ic_positive_rate": 0.6667,
+      "portfolio_annual_return": 0.6836,
+      "portfolio_sharpe": 1.7588,
+      "portfolio_max_drawdown": -0.1248,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.1902,
+      "avg_turnover": 0.9479,
+      "process_score_mean": 0.7013,
+      "leak_suspect_count": 0,
+      "total_tokens": 0,
+      "total_latency_s": 0.0,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.4595,
+          "ic_mean": 0.0592,
+          "rank_ic_mean": 0.092,
+          "process_score_mean": 0.6826
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.629,
+          "ic_mean": 0.0274,
+          "rank_ic_mean": 0.04,
+          "process_score_mean": 0.697
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.5323,
+          "ic_mean": 0.2282,
+          "rank_ic_mean": 0.1946,
+          "process_score_mean": 0.7195
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5316,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.6995
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.6714,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.7
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.527,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.7043
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [
+            "sh600887",
+            "sh688981"
+          ],
+          "portfolio_return": -0.006991,
+          "benchmark_return": -0.012117,
+          "equity": 0.993009
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [
+            "sh688981"
+          ],
+          "portfolio_return": 0.004735,
+          "benchmark_return": 0.001446,
+          "equity": 0.997711
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz000725",
+            "sz002475",
+            "sz002594"
+          ],
+          "portfolio_return": 0.047124,
+          "benchmark_return": 0.014446,
+          "equity": 1.044728
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz002594",
+            "sz300750"
+          ],
+          "portfolio_return": -0.047102,
+          "benchmark_return": -0.018323,
+          "equity": 0.995519
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh600519",
+            "sh601012",
+            "sh603501",
+            "sz000858",
+            "sz002594"
+          ],
+          "portfolio_return": 0.040236,
+          "benchmark_return": 0.019024,
+          "equity": 1.035575
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600519",
+            "sh601012"
+          ],
+          "portfolio_return": -0.007114,
+          "benchmark_return": -0.002587,
+          "equity": 1.028208
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04405,
+          "equity": 1.028208
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [
+            "sh600887",
+            "sh603288"
+          ],
+          "portfolio_return": -0.013139,
+          "benchmark_return": -0.001087,
+          "equity": 1.014698
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sh603288",
+            "sh603501",
+            "sz002594",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.014975,
+          "benchmark_return": 0.013004,
+          "equity": 1.029893
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh600887",
+            "sh603288",
+            "sh603501",
+            "sz002594",
+            "sz300750"
+          ],
+          "portfolio_return": -0.044685,
+          "benchmark_return": -0.015313,
+          "equity": 0.983873
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh603501"
+          ],
+          "portfolio_return": -0.070651,
+          "benchmark_return": -0.006235,
+          "equity": 0.914361
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [
+            "sz002475"
+          ],
+          "portfolio_return": 0.0251,
+          "benchmark_return": 0.023268,
+          "equity": 0.937312
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh601012",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.062123,
+          "benchmark_return": 0.011044,
+          "equity": 0.99554
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.024238,
+          "benchmark_return": 0.014357,
+          "equity": 1.01967
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.051873,
+          "benchmark_return": 0.017919,
+          "equity": 1.072563
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.07775,
+          "benchmark_return": 0.04695,
+          "equity": 1.155955
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.107105,
+          "benchmark_return": -0.011005,
+          "equity": 1.279764
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sh600519",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.055624,
+          "benchmark_return": -0.005041,
+          "equity": 1.350949
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": -0.049383,
+          "benchmark_return": 0.017348,
+          "equity": 1.284235
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.060579,
+          "benchmark_return": 0.03108,
+          "equity": 1.362034
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh601012",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.016836,
+          "benchmark_return": 0.012257,
+          "equity": 1.384964
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": -0.05422,
+          "benchmark_return": -0.023764,
+          "equity": 1.309871
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600887",
+            "sz300750"
+          ],
+          "portfolio_return": -5.3e-05,
+          "benchmark_return": 0.008633,
+          "equity": 1.309802
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh603501",
+            "sz000725",
+            "sz300750"
+          ],
+          "portfolio_return": -0.021575,
+          "benchmark_return": 0.016203,
+          "equity": 1.281543
+        }
+      ]
+    },
+    "llm_no_update": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.5273,
+      "ic_mean": 0.0789,
+      "rank_ic_mean": 0.0575,
+      "ic_positive_rate": 0.625,
+      "portfolio_annual_return": 0.5651,
+      "portfolio_sharpe": 0.9721,
+      "portfolio_max_drawdown": -0.1042,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.0717,
+      "avg_turnover": 0.7569,
+      "process_score_mean": 0.8779,
+      "leak_suspect_count": 0,
+      "total_tokens": 102003,
+      "total_latency_s": 50.08,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.4667,
+          "ic_mean": 0.0579,
+          "rank_ic_mean": 0.092,
+          "process_score_mean": 0.8554
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.5575,
+          "ic_mean": 0.0205,
+          "rank_ic_mean": 0.0214,
+          "process_score_mean": 0.8959
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.5161,
+          "ic_mean": 0.1993,
+          "rank_ic_mean": 0.1047,
+          "process_score_mean": 0.8579
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5312,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8923
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.625,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8909
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.3971,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8508
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.012117,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.001446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.018323,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.009781,
+          "benchmark_return": 0.019024,
+          "equity": 0.990219
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sh603501"
+          ],
+          "portfolio_return": -0.012321,
+          "benchmark_return": -0.002587,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04405,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.001087,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sz002475"
+          ],
+          "portfolio_return": -0.002308,
+          "benchmark_return": 0.013004,
+          "equity": 0.975762
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh601012",
+            "sz002475"
+          ],
+          "portfolio_return": -0.030776,
+          "benchmark_return": -0.015313,
+          "equity": 0.945732
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh600887",
+            "sh603288"
+          ],
+          "portfolio_return": -0.04135,
+          "benchmark_return": -0.006235,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.023268,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": 0.061372,
+          "benchmark_return": 0.011044,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014357,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.017919,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04695,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": 0.404909,
+          "benchmark_return": -0.011005,
+          "equity": 1.351899
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": -0.014493,
+          "benchmark_return": -0.005041,
+          "equity": 1.332306
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sz000725"
+          ],
+          "portfolio_return": -0.039738,
+          "benchmark_return": 0.017348,
+          "equity": 1.279364
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh600887"
+          ],
+          "portfolio_return": -0.00782,
+          "benchmark_return": 0.03108,
+          "equity": 1.269359
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh688981",
+            "sz300274"
+          ],
+          "portfolio_return": -0.004653,
+          "benchmark_return": 0.012257,
+          "equity": 1.263453
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.040205,
+          "benchmark_return": -0.023764,
+          "equity": 1.212656
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600519",
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": -0.001363,
+          "benchmark_return": 0.008633,
+          "equity": 1.211003
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.022101,
+          "benchmark_return": 0.016203,
+          "equity": 1.237767
+        }
+      ]
+    },
+    "single_turn_reflection": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.4267,
+      "ic_mean": 0.0642,
+      "rank_ic_mean": 0.0854,
+      "ic_positive_rate": 0.6667,
+      "portfolio_annual_return": 0.845,
+      "portfolio_sharpe": 2.4138,
+      "portfolio_max_drawdown": -0.0761,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.3516,
+      "avg_turnover": 0.675,
+      "process_score_mean": 0.8572,
+      "leak_suspect_count": 0,
+      "total_tokens": 231576,
+      "total_latency_s": 127.78,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.5806,
+          "ic_mean": 0.0603,
+          "rank_ic_mean": 0.085,
+          "process_score_mean": 0.7946
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.3492,
+          "ic_mean": 0.0292,
+          "rank_ic_mean": 0.0408,
+          "process_score_mean": 0.8761
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.4933,
+          "ic_mean": 0.1313,
+          "rank_ic_mean": 0.1686,
+          "process_score_mean": 0.8579
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5143,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8912
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.3537,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8635
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.425,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8169
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [
+            "sh600887",
+            "sh603501",
+            "sh688981",
+            "sz000725",
+            "sz300750"
+          ],
+          "portfolio_return": -0.012146,
+          "benchmark_return": -0.012117,
+          "equity": 0.987854
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [
+            "sh600887",
+            "sh603501",
+            "sh688981",
+            "sz000725",
+            "sz300274"
+          ],
+          "portfolio_return": 0.013143,
+          "benchmark_return": 0.001446,
+          "equity": 1.000837
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz000725",
+            "sz002475",
+            "sz002594"
+          ],
+          "portfolio_return": 0.047124,
+          "benchmark_return": 0.014446,
+          "equity": 1.048001
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz002594",
+            "sz300750"
+          ],
+          "portfolio_return": -0.047102,
+          "benchmark_return": -0.018323,
+          "equity": 0.998638
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh600519",
+            "sh601012",
+            "sh603501",
+            "sz000858",
+            "sz002594"
+          ],
+          "portfolio_return": 0.040236,
+          "benchmark_return": 0.019024,
+          "equity": 1.038819
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600519",
+            "sh601012",
+            "sz000858",
+            "sz002594",
+            "sz300274"
+          ],
+          "portfolio_return": 0.011211,
+          "benchmark_return": -0.002587,
+          "equity": 1.050465
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [
+            "sh600519",
+            "sh600887",
+            "sh603288",
+            "sz000858",
+            "sz002594"
+          ],
+          "portfolio_return": 0.064429,
+          "benchmark_return": 0.04405,
+          "equity": 1.118146
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [
+            "sh600519",
+            "sh600887",
+            "sh603288",
+            "sh688981",
+            "sz002594"
+          ],
+          "portfolio_return": -0.004807,
+          "benchmark_return": -0.001087,
+          "equity": 1.112772
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sh603288",
+            "sh603501",
+            "sz002594",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.014575,
+          "benchmark_return": 0.013004,
+          "equity": 1.12899
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh600887",
+            "sh603288",
+            "sh603501",
+            "sz002594",
+            "sz300750"
+          ],
+          "portfolio_return": -0.044685,
+          "benchmark_return": -0.015313,
+          "equity": 1.078542
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh603288",
+            "sh603501",
+            "sz000725",
+            "sz002594",
+            "sz300750"
+          ],
+          "portfolio_return": -0.032926,
+          "benchmark_return": -0.006235,
+          "equity": 1.04303
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.042744,
+          "benchmark_return": 0.023268,
+          "equity": 1.087613
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz000725",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.046373,
+          "benchmark_return": 0.011044,
+          "equity": 1.138049
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.024238,
+          "benchmark_return": 0.014357,
+          "equity": 1.165633
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz000725",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.018305,
+          "benchmark_return": 0.017919,
+          "equity": 1.18697
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz000858",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.067204,
+          "benchmark_return": 0.04695,
+          "equity": 1.266739
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sh601012",
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz300750"
+          ],
+          "portfolio_return": 0.039909,
+          "benchmark_return": -0.011005,
+          "equity": 1.317294
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sh600519",
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz300750"
+          ],
+          "portfolio_return": 0.061766,
+          "benchmark_return": -0.005041,
+          "equity": 1.398659
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": -0.049383,
+          "benchmark_return": 0.017348,
+          "equity": 1.329589
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh601012",
+            "sh688981",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.060579,
+          "benchmark_return": 0.03108,
+          "equity": 1.410134
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sz002475",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": 0.00511,
+          "benchmark_return": 0.012257,
+          "equity": 1.41734
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh600519",
+            "sh600887",
+            "sh601012",
+            "sz300274",
+            "sz300750"
+          ],
+          "portfolio_return": -0.045503,
+          "benchmark_return": -0.023764,
+          "equity": 1.352847
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600519",
+            "sh600887",
+            "sh688981",
+            "sz002475",
+            "sz300750"
+          ],
+          "portfolio_return": 0.002783,
+          "benchmark_return": 0.008633,
+          "equity": 1.356612
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh603501",
+            "sz000725",
+            "sz002475",
+            "sz002594",
+            "sz300750"
+          ],
+          "portfolio_return": -0.013241,
+          "benchmark_return": 0.016203,
+          "equity": 1.338649
+        }
+      ]
+    },
+    "rsi_full": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.5273,
+      "ic_mean": 0.0789,
+      "rank_ic_mean": 0.0575,
+      "ic_positive_rate": 0.625,
+      "portfolio_annual_return": 0.5651,
+      "portfolio_sharpe": 0.9721,
+      "portfolio_max_drawdown": -0.1042,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.0717,
+      "avg_turnover": 0.7569,
+      "process_score_mean": 0.8779,
+      "leak_suspect_count": 0,
+      "total_tokens": 102003,
+      "total_latency_s": 0.0,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.4667,
+          "ic_mean": 0.0579,
+          "rank_ic_mean": 0.092,
+          "process_score_mean": 0.8554
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.5575,
+          "ic_mean": 0.0205,
+          "rank_ic_mean": 0.0214,
+          "process_score_mean": 0.8959
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.5161,
+          "ic_mean": 0.1993,
+          "rank_ic_mean": 0.1047,
+          "process_score_mean": 0.8579
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5312,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8923
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.625,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8909
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.3971,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8508
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.012117,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.001446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.018323,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.009781,
+          "benchmark_return": 0.019024,
+          "equity": 0.990219
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sh603501"
+          ],
+          "portfolio_return": -0.012321,
+          "benchmark_return": -0.002587,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04405,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.001087,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sz002475"
+          ],
+          "portfolio_return": -0.002308,
+          "benchmark_return": 0.013004,
+          "equity": 0.975762
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh601012",
+            "sz002475"
+          ],
+          "portfolio_return": -0.030776,
+          "benchmark_return": -0.015313,
+          "equity": 0.945732
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh600887",
+            "sh603288"
+          ],
+          "portfolio_return": -0.04135,
+          "benchmark_return": -0.006235,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.023268,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": 0.061372,
+          "benchmark_return": 0.011044,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014357,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.017919,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04695,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": 0.404909,
+          "benchmark_return": -0.011005,
+          "equity": 1.351899
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": -0.014493,
+          "benchmark_return": -0.005041,
+          "equity": 1.332306
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sz000725"
+          ],
+          "portfolio_return": -0.039738,
+          "benchmark_return": 0.017348,
+          "equity": 1.279364
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh600887"
+          ],
+          "portfolio_return": -0.00782,
+          "benchmark_return": 0.03108,
+          "equity": 1.269359
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh688981",
+            "sz300274"
+          ],
+          "portfolio_return": -0.004653,
+          "benchmark_return": 0.012257,
+          "equity": 1.263453
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.040205,
+          "benchmark_return": -0.023764,
+          "equity": 1.212656
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600519",
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": -0.001363,
+          "benchmark_return": 0.008633,
+          "equity": 1.211003
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.022101,
+          "benchmark_return": 0.016203,
+          "equity": 1.237767
+        }
+      ]
+    },
+    "rsi_no_memory": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.5273,
+      "ic_mean": 0.0789,
+      "rank_ic_mean": 0.0575,
+      "ic_positive_rate": 0.625,
+      "portfolio_annual_return": 0.5651,
+      "portfolio_sharpe": 0.9721,
+      "portfolio_max_drawdown": -0.1042,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.0717,
+      "avg_turnover": 0.7569,
+      "process_score_mean": 0.8779,
+      "leak_suspect_count": 0,
+      "total_tokens": 102003,
+      "total_latency_s": 0.0,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.4667,
+          "ic_mean": 0.0579,
+          "rank_ic_mean": 0.092,
+          "process_score_mean": 0.8554
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.5575,
+          "ic_mean": 0.0205,
+          "rank_ic_mean": 0.0214,
+          "process_score_mean": 0.8959
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.5161,
+          "ic_mean": 0.1993,
+          "rank_ic_mean": 0.1047,
+          "process_score_mean": 0.8579
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5312,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8923
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.625,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8909
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.3971,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8508
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.012117,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.001446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.018323,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.009781,
+          "benchmark_return": 0.019024,
+          "equity": 0.990219
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sh603501"
+          ],
+          "portfolio_return": -0.012321,
+          "benchmark_return": -0.002587,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04405,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.001087,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sz002475"
+          ],
+          "portfolio_return": -0.002308,
+          "benchmark_return": 0.013004,
+          "equity": 0.975762
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh601012",
+            "sz002475"
+          ],
+          "portfolio_return": -0.030776,
+          "benchmark_return": -0.015313,
+          "equity": 0.945732
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh600887",
+            "sh603288"
+          ],
+          "portfolio_return": -0.04135,
+          "benchmark_return": -0.006235,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.023268,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": 0.061372,
+          "benchmark_return": 0.011044,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014357,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.017919,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04695,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": 0.404909,
+          "benchmark_return": -0.011005,
+          "equity": 1.351899
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": -0.014493,
+          "benchmark_return": -0.005041,
+          "equity": 1.332306
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sz000725"
+          ],
+          "portfolio_return": -0.039738,
+          "benchmark_return": 0.017348,
+          "equity": 1.279364
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh600887"
+          ],
+          "portfolio_return": -0.00782,
+          "benchmark_return": 0.03108,
+          "equity": 1.269359
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh688981",
+            "sz300274"
+          ],
+          "portfolio_return": -0.004653,
+          "benchmark_return": 0.012257,
+          "equity": 1.263453
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.040205,
+          "benchmark_return": -0.023764,
+          "equity": 1.212656
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600519",
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": -0.001363,
+          "benchmark_return": 0.008633,
+          "equity": 1.211003
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.022101,
+          "benchmark_return": 0.016203,
+          "equity": 1.237767
+        }
+      ]
+    },
+    "rsi_no_skill": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.5273,
+      "ic_mean": 0.0789,
+      "rank_ic_mean": 0.0575,
+      "ic_positive_rate": 0.625,
+      "portfolio_annual_return": 0.5651,
+      "portfolio_sharpe": 0.9721,
+      "portfolio_max_drawdown": -0.1042,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.0717,
+      "avg_turnover": 0.7569,
+      "process_score_mean": 0.8779,
+      "leak_suspect_count": 0,
+      "total_tokens": 102003,
+      "total_latency_s": 0.0,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.4667,
+          "ic_mean": 0.0579,
+          "rank_ic_mean": 0.092,
+          "process_score_mean": 0.8554
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.5575,
+          "ic_mean": 0.0205,
+          "rank_ic_mean": 0.0214,
+          "process_score_mean": 0.8959
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.5161,
+          "ic_mean": 0.1993,
+          "rank_ic_mean": 0.1047,
+          "process_score_mean": 0.8579
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5312,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8923
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.625,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8909
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.3971,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8508
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.012117,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.001446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.018323,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.009781,
+          "benchmark_return": 0.019024,
+          "equity": 0.990219
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sh603501"
+          ],
+          "portfolio_return": -0.012321,
+          "benchmark_return": -0.002587,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04405,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.001087,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sz002475"
+          ],
+          "portfolio_return": -0.002308,
+          "benchmark_return": 0.013004,
+          "equity": 0.975762
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh601012",
+            "sz002475"
+          ],
+          "portfolio_return": -0.030776,
+          "benchmark_return": -0.015313,
+          "equity": 0.945732
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh600887",
+            "sh603288"
+          ],
+          "portfolio_return": -0.04135,
+          "benchmark_return": -0.006235,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.023268,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": 0.061372,
+          "benchmark_return": 0.011044,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014357,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.017919,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04695,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": 0.404909,
+          "benchmark_return": -0.011005,
+          "equity": 1.351899
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": -0.014493,
+          "benchmark_return": -0.005041,
+          "equity": 1.332306
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sz000725"
+          ],
+          "portfolio_return": -0.039738,
+          "benchmark_return": 0.017348,
+          "equity": 1.279364
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh600887"
+          ],
+          "portfolio_return": -0.00782,
+          "benchmark_return": 0.03108,
+          "equity": 1.269359
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh688981",
+            "sz300274"
+          ],
+          "portfolio_return": -0.004653,
+          "benchmark_return": 0.012257,
+          "equity": 1.263453
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.040205,
+          "benchmark_return": -0.023764,
+          "equity": 1.212656
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600519",
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": -0.001363,
+          "benchmark_return": 0.008633,
+          "equity": 1.211003
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.022101,
+          "benchmark_return": 0.016203,
+          "equity": 1.237767
+        }
+      ]
+    },
+    "rsi_no_feedback": {
+      "n_tasks": 300,
+      "n_scored": 277,
+      "n_excluded_corp_action": 11,
+      "direction_accuracy": 0.5273,
+      "ic_mean": 0.0789,
+      "rank_ic_mean": 0.0575,
+      "ic_positive_rate": 0.625,
+      "portfolio_annual_return": 0.5651,
+      "portfolio_sharpe": 0.9721,
+      "portfolio_max_drawdown": -0.1042,
+      "benchmark_annual_return": 0.4934,
+      "excess_annual_return": 0.0717,
+      "avg_turnover": 0.7569,
+      "process_score_mean": 0.8779,
+      "leak_suspect_count": 0,
+      "total_tokens": 102003,
+      "total_latency_s": 0.0,
+      "by_regime": {
+        "down": {
+          "n": 46,
+          "direction_accuracy": 0.4667,
+          "ic_mean": 0.0579,
+          "rank_ic_mean": 0.092,
+          "process_score_mean": 0.8554
+        },
+        "range": {
+          "n": 149,
+          "direction_accuracy": 0.5575,
+          "ic_mean": 0.0205,
+          "rank_ic_mean": 0.0214,
+          "process_score_mean": 0.8959
+        },
+        "up": {
+          "n": 82,
+          "direction_accuracy": 0.5161,
+          "ic_mean": 0.1993,
+          "rank_ic_mean": 0.1047,
+          "process_score_mean": 0.8579
+        }
+      },
+      "by_sector": {
+        "新能源": {
+          "n": 93,
+          "direction_accuracy": 0.5312,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8923
+        },
+        "消费": {
+          "n": 91,
+          "direction_accuracy": 0.625,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8909
+        },
+        "科技": {
+          "n": 93,
+          "direction_accuracy": 0.3971,
+          "ic_mean": null,
+          "rank_ic_mean": null,
+          "process_score_mean": 0.8508
+        }
+      },
+      "equity_curve": [
+        {
+          "as_of": "2025-01-02",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.012117,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-01-16",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.001446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014446,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-02-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.018323,
+          "equity": 1.0
+        },
+        {
+          "as_of": "2025-03-07",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.009781,
+          "benchmark_return": 0.019024,
+          "equity": 0.990219
+        },
+        {
+          "as_of": "2025-03-21",
+          "holdings": [
+            "sh600887",
+            "sh601012",
+            "sh603501"
+          ],
+          "portfolio_return": -0.012321,
+          "benchmark_return": -0.002587,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-07",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04405,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-04-21",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": -0.001087,
+          "equity": 0.978019
+        },
+        {
+          "as_of": "2025-05-08",
+          "holdings": [
+            "sz002475"
+          ],
+          "portfolio_return": -0.002308,
+          "benchmark_return": 0.013004,
+          "equity": 0.975762
+        },
+        {
+          "as_of": "2025-05-22",
+          "holdings": [
+            "sh601012",
+            "sz002475"
+          ],
+          "portfolio_return": -0.030776,
+          "benchmark_return": -0.015313,
+          "equity": 0.945732
+        },
+        {
+          "as_of": "2025-06-06",
+          "holdings": [
+            "sh600887",
+            "sh603288"
+          ],
+          "portfolio_return": -0.04135,
+          "benchmark_return": -0.006235,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-06-20",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.023268,
+          "equity": 0.906626
+        },
+        {
+          "as_of": "2025-07-04",
+          "holdings": [
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": 0.061372,
+          "benchmark_return": 0.011044,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-07-18",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.014357,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-01",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.017919,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-15",
+          "holdings": [],
+          "portfolio_return": 0.0,
+          "benchmark_return": 0.04695,
+          "equity": 0.962268
+        },
+        {
+          "as_of": "2025-08-29",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": 0.404909,
+          "benchmark_return": -0.011005,
+          "equity": 1.351899
+        },
+        {
+          "as_of": "2025-09-12",
+          "holdings": [
+            "sz300274"
+          ],
+          "portfolio_return": -0.014493,
+          "benchmark_return": -0.005041,
+          "equity": 1.332306
+        },
+        {
+          "as_of": "2025-09-26",
+          "holdings": [
+            "sh603501",
+            "sz000725"
+          ],
+          "portfolio_return": -0.039738,
+          "benchmark_return": 0.017348,
+          "equity": 1.279364
+        },
+        {
+          "as_of": "2025-10-20",
+          "holdings": [
+            "sh600887"
+          ],
+          "portfolio_return": -0.00782,
+          "benchmark_return": 0.03108,
+          "equity": 1.269359
+        },
+        {
+          "as_of": "2025-11-03",
+          "holdings": [
+            "sh688981",
+            "sz300274"
+          ],
+          "portfolio_return": -0.004653,
+          "benchmark_return": 0.012257,
+          "equity": 1.263453
+        },
+        {
+          "as_of": "2025-11-17",
+          "holdings": [
+            "sh688981",
+            "sz002475"
+          ],
+          "portfolio_return": -0.040205,
+          "benchmark_return": -0.023764,
+          "equity": 1.212656
+        },
+        {
+          "as_of": "2025-12-01",
+          "holdings": [
+            "sh600519",
+            "sh603501",
+            "sz300274"
+          ],
+          "portfolio_return": -0.001363,
+          "benchmark_return": 0.008633,
+          "equity": 1.211003
+        },
+        {
+          "as_of": "2025-12-15",
+          "holdings": [
+            "sh688981",
+            "sz002475",
+            "sz300274"
+          ],
+          "portfolio_return": 0.022101,
+          "benchmark_return": 0.016203,
+          "equity": 1.237767
+        }
+      ]
+    }
+  },
+  "rsi_runs": {
+    "rsi_full": {
+      "variant": "full",
+      "rounds": 3,
+      "final_skill": {
+        "version": "v0",
+        "parent": null,
+        "weights": {
+          "mom5": 0.1,
+          "mom20": 0.2,
+          "mom60": 0.15,
+          "ma20_gap": 0.1,
+          "ma60_gap": 0.1,
+          "rel_bench_20": 0.15,
+          "rel_sector_20": 0.1,
+          "rsi14": 0.05,
+          "dd20": 0.05
+        },
+        "regime_multipliers": {},
+        "flat_threshold": 0.12,
+        "notes": [
+          "v0 基线：动量 + 相对强弱为主，RSI 仅作小幅均值回复修正。"
+        ]
+      },
+      "final_memory": [],
+      "accepted_rounds": [],
+      "rolled_back_rounds": [
+        1,
+        2,
+        3
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "variant": "full",
+          "accepted": false,
+          "reason": "过程分退化 -0.0878 → 回滚",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": 0.0464,
+            "rank_ic": -0.1338,
+            "ic": -0.0747,
+            "direction_accuracy": 0.4655,
+            "sharpe": -4.2126,
+            "max_drawdown": -0.0883,
+            "process_score": 0.7639,
+            "n_scored": 83,
+            "tokens": 54258
+          },
+          "deltas": {
+            "composite": 0.1497,
+            "rank_ic": 0.1187,
+            "direction_accuracy": 0.0837,
+            "max_drawdown": -0.2211,
+            "process_score": -0.0878
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v1"
+            ],
+            "weights": {
+              "ma20_gap": [
+                0.1,
+                0.1082
+              ],
+              "ma60_gap": [
+                0.1,
+                0.0806
+              ],
+              "mom20": [
+                0.2,
+                0.1796
+              ],
+              "mom5": [
+                0.1,
+                0.1335
+              ],
+              "mom60": [
+                0.15,
+                0.1424
+              ],
+              "rel_bench_20": [
+                0.15,
+                0.1214
+              ],
+              "rel_sector_20": [
+                0.1,
+                0.0759
+              ]
+            },
+            "regime_multipliers": {
+              "down": {},
+              "range": {},
+              "up": {
+                "rel_bench_20": [
+                  1.0,
+                  1.2
+                ],
+                "mom20": [
+                  1.0,
+                  1.2
+                ]
+              }
+            }
+          },
+          "memory_added": [
+            "M1-01",
+            "M1-02"
+          ]
+        },
+        {
+          "round": 2,
+          "variant": "full",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        },
+        {
+          "round": 3,
+          "variant": "full",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        }
+      ],
+      "attribution_history": [
+        {
+          "window": "evolution",
+          "n_tasks": 176,
+          "n_errors": 55,
+          "feature_corr": {
+            "mom60": -0.0305,
+            "rsi14": 0.0078,
+            "rel_sector_20": -0.0965,
+            "mom5": 0.1339,
+            "bench_mom20": 0.0923,
+            "ma60_gap": -0.0777,
+            "sector_mom20": 0.004,
+            "mom20": -0.0815,
+            "ma20_gap": 0.0326,
+            "vol20": -0.0109,
+            "dd20": 0.0084,
+            "rel_bench_20": -0.1143
+          },
+          "regime_stats": {
+            "down": {
+              "n": 48,
+              "direction_accuracy": 0.5581395348837209
+            },
+            "range": {
+              "n": 92,
+              "direction_accuracy": 0.5263157894736842
+            },
+            "up": {
+              "n": 36,
+              "direction_accuracy": 0.6666666666666666
+            }
+          },
+          "buckets": [
+            {
+              "regime": "down",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 20,
+              "win_rate": 0.55,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 31,
+              "win_rate": 0.6452,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 29,
+              "win_rate": 0.3448,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 20,
+              "win_rate": 0.45,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": ">",
+                "value": 0.08
+              },
+              "label": "20日动量>8%",
+              "support": 25,
+              "win_rate": 0.56,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "20日动量<-8%",
+              "support": 23,
+              "win_rate": 0.5652,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 60,
+              "win_rate": 0.5667,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 51,
+              "win_rate": 0.4314,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 39,
+              "win_rate": 0.4615,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "vol20",
+                "op": ">",
+                "value": 0.4
+              },
+              "label": "20日年化波动>40%",
+              "support": 32,
+              "win_rate": 0.4375,
+              "signal_sign": -1
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "rsi_no_memory": {
+      "variant": "no_memory",
+      "rounds": 3,
+      "final_skill": {
+        "version": "v0",
+        "parent": null,
+        "weights": {
+          "mom5": 0.1,
+          "mom20": 0.2,
+          "mom60": 0.15,
+          "ma20_gap": 0.1,
+          "ma60_gap": 0.1,
+          "rel_bench_20": 0.15,
+          "rel_sector_20": 0.1,
+          "rsi14": 0.05,
+          "dd20": 0.05
+        },
+        "regime_multipliers": {},
+        "flat_threshold": 0.12,
+        "notes": [
+          "v0 基线：动量 + 相对强弱为主，RSI 仅作小幅均值回复修正。"
+        ]
+      },
+      "final_memory": [],
+      "accepted_rounds": [],
+      "rolled_back_rounds": [
+        1,
+        2,
+        3
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "variant": "no_memory",
+          "accepted": false,
+          "reason": "过程分退化 -0.0420 → 回滚",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.0214,
+            "rank_ic": -0.1876,
+            "ic": -0.2042,
+            "direction_accuracy": 0.4151,
+            "sharpe": -5.3679,
+            "max_drawdown": -0.1579,
+            "process_score": 0.8096,
+            "n_scored": 83,
+            "tokens": 51971
+          },
+          "deltas": {
+            "composite": 0.0819,
+            "rank_ic": 0.0648,
+            "direction_accuracy": 0.0333,
+            "max_drawdown": -0.1515,
+            "process_score": -0.042
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v1"
+            ],
+            "weights": {
+              "ma20_gap": [
+                0.1,
+                0.1082
+              ],
+              "ma60_gap": [
+                0.1,
+                0.0806
+              ],
+              "mom20": [
+                0.2,
+                0.1796
+              ],
+              "mom5": [
+                0.1,
+                0.1335
+              ],
+              "mom60": [
+                0.15,
+                0.1424
+              ],
+              "rel_bench_20": [
+                0.15,
+                0.1214
+              ],
+              "rel_sector_20": [
+                0.1,
+                0.0759
+              ]
+            },
+            "regime_multipliers": {
+              "down": {},
+              "range": {},
+              "up": {
+                "rel_bench_20": [
+                  1.0,
+                  1.2
+                ],
+                "mom20": [
+                  1.0,
+                  1.2
+                ]
+              }
+            }
+          },
+          "memory_added": []
+        },
+        {
+          "round": 2,
+          "variant": "no_memory",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        },
+        {
+          "round": 3,
+          "variant": "no_memory",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        }
+      ],
+      "attribution_history": [
+        {
+          "window": "evolution",
+          "n_tasks": 176,
+          "n_errors": 55,
+          "feature_corr": {
+            "mom60": -0.0305,
+            "rsi14": 0.0078,
+            "rel_sector_20": -0.0965,
+            "mom5": 0.1339,
+            "bench_mom20": 0.0923,
+            "ma60_gap": -0.0777,
+            "sector_mom20": 0.004,
+            "mom20": -0.0815,
+            "ma20_gap": 0.0326,
+            "vol20": -0.0109,
+            "dd20": 0.0084,
+            "rel_bench_20": -0.1143
+          },
+          "regime_stats": {
+            "down": {
+              "n": 48,
+              "direction_accuracy": 0.5581395348837209
+            },
+            "range": {
+              "n": 92,
+              "direction_accuracy": 0.5263157894736842
+            },
+            "up": {
+              "n": 36,
+              "direction_accuracy": 0.6666666666666666
+            }
+          },
+          "buckets": [
+            {
+              "regime": "down",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 20,
+              "win_rate": 0.55,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 31,
+              "win_rate": 0.6452,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 29,
+              "win_rate": 0.3448,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 20,
+              "win_rate": 0.45,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": ">",
+                "value": 0.08
+              },
+              "label": "20日动量>8%",
+              "support": 25,
+              "win_rate": 0.56,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "20日动量<-8%",
+              "support": 23,
+              "win_rate": 0.5652,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 60,
+              "win_rate": 0.5667,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 51,
+              "win_rate": 0.4314,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 39,
+              "win_rate": 0.4615,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "vol20",
+                "op": ">",
+                "value": 0.4
+              },
+              "label": "20日年化波动>40%",
+              "support": 32,
+              "win_rate": 0.4375,
+              "signal_sign": -1
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "rsi_no_skill": {
+      "variant": "no_skill",
+      "rounds": 3,
+      "final_skill": {
+        "version": "v0",
+        "parent": null,
+        "weights": {
+          "mom5": 0.1,
+          "mom20": 0.2,
+          "mom60": 0.15,
+          "ma20_gap": 0.1,
+          "ma60_gap": 0.1,
+          "rel_bench_20": 0.15,
+          "rel_sector_20": 0.1,
+          "rsi14": 0.05,
+          "dd20": 0.05
+        },
+        "regime_multipliers": {},
+        "flat_threshold": 0.12,
+        "notes": [
+          "v0 基线：动量 + 相对强弱为主，RSI 仅作小幅均值回复修正。"
+        ]
+      },
+      "final_memory": [],
+      "accepted_rounds": [],
+      "rolled_back_rounds": [
+        1,
+        2,
+        3
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "variant": "no_skill",
+          "accepted": false,
+          "reason": "过程分退化 -0.0480 → 回滚",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": 0.0075,
+            "rank_ic": -0.1282,
+            "ic": -0.0764,
+            "direction_accuracy": 0.4483,
+            "sharpe": -6.2079,
+            "max_drawdown": -0.2373,
+            "process_score": 0.8037,
+            "n_scored": 83,
+            "tokens": 31152
+          },
+          "deltas": {
+            "composite": 0.1109,
+            "rank_ic": 0.1243,
+            "direction_accuracy": 0.0665,
+            "max_drawdown": -0.0721,
+            "process_score": -0.048
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": [
+            "M1-01",
+            "M1-02"
+          ]
+        },
+        {
+          "round": 2,
+          "variant": "no_skill",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        },
+        {
+          "round": 3,
+          "variant": "no_skill",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        }
+      ],
+      "attribution_history": [
+        {
+          "window": "evolution",
+          "n_tasks": 176,
+          "n_errors": 55,
+          "feature_corr": {
+            "mom60": -0.0305,
+            "rsi14": 0.0078,
+            "rel_sector_20": -0.0965,
+            "mom5": 0.1339,
+            "bench_mom20": 0.0923,
+            "ma60_gap": -0.0777,
+            "sector_mom20": 0.004,
+            "mom20": -0.0815,
+            "ma20_gap": 0.0326,
+            "vol20": -0.0109,
+            "dd20": 0.0084,
+            "rel_bench_20": -0.1143
+          },
+          "regime_stats": {
+            "down": {
+              "n": 48,
+              "direction_accuracy": 0.5581395348837209
+            },
+            "range": {
+              "n": 92,
+              "direction_accuracy": 0.5263157894736842
+            },
+            "up": {
+              "n": 36,
+              "direction_accuracy": 0.6666666666666666
+            }
+          },
+          "buckets": [
+            {
+              "regime": "down",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 20,
+              "win_rate": 0.55,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 31,
+              "win_rate": 0.6452,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 29,
+              "win_rate": 0.3448,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 20,
+              "win_rate": 0.45,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": ">",
+                "value": 0.08
+              },
+              "label": "20日动量>8%",
+              "support": 25,
+              "win_rate": 0.56,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "20日动量<-8%",
+              "support": 23,
+              "win_rate": 0.5652,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 60,
+              "win_rate": 0.5667,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 51,
+              "win_rate": 0.4314,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 39,
+              "win_rate": 0.4615,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "vol20",
+                "op": ">",
+                "value": 0.4
+              },
+              "label": "20日年化波动>40%",
+              "support": 32,
+              "win_rate": 0.4375,
+              "signal_sign": -1
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    "rsi_no_feedback": {
+      "variant": "no_feedback",
+      "rounds": 3,
+      "final_skill": {
+        "version": "v0",
+        "parent": null,
+        "weights": {
+          "mom5": 0.1,
+          "mom20": 0.2,
+          "mom60": 0.15,
+          "ma20_gap": 0.1,
+          "ma60_gap": 0.1,
+          "rel_bench_20": 0.15,
+          "rel_sector_20": 0.1,
+          "rsi14": 0.05,
+          "dd20": 0.05
+        },
+        "regime_multipliers": {},
+        "flat_threshold": 0.12,
+        "notes": [
+          "v0 基线：动量 + 相对强弱为主，RSI 仅作小幅均值回复修正。"
+        ]
+      },
+      "final_memory": [],
+      "accepted_rounds": [],
+      "rolled_back_rounds": [
+        1,
+        2,
+        3
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "variant": "no_feedback",
+          "accepted": false,
+          "reason": "过程分退化 -0.0390 → 回滚",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": 0.179,
+            "rank_ic": 0.0884,
+            "ic": 0.0746,
+            "direction_accuracy": 0.5294,
+            "sharpe": -4.2374,
+            "max_drawdown": -0.1758,
+            "process_score": 0.8127,
+            "n_scored": 83,
+            "tokens": 32015
+          },
+          "deltas": {
+            "composite": 0.2823,
+            "rank_ic": 0.3409,
+            "direction_accuracy": 0.1476,
+            "max_drawdown": -0.1336,
+            "process_score": -0.039
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v1"
+            ],
+            "weights": {
+              "dd20": [
+                0.05,
+                -0.0269
+              ],
+              "ma20_gap": [
+                0.1,
+                0.094
+              ],
+              "ma60_gap": [
+                0.1,
+                0.1275
+              ],
+              "mom20": [
+                0.2,
+                0.2314
+              ],
+              "mom5": [
+                0.1,
+                0.0262
+              ],
+              "mom60": [
+                0.15,
+                0.093
+              ],
+              "rel_bench_20": [
+                0.15,
+                0.1969
+              ],
+              "rel_sector_20": [
+                0.1,
+                0.0925
+              ],
+              "rsi14": [
+                0.05,
+                0.0497
+              ]
+            },
+            "regime_multipliers": {}
+          },
+          "memory_added": [
+            "R1-01"
+          ]
+        },
+        {
+          "round": 2,
+          "variant": "no_feedback",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        },
+        {
+          "round": 3,
+          "variant": "no_feedback",
+          "accepted": false,
+          "reason": "当前版本未变化，候选与上轮已回滚候选完全一致，跳过重复演化评估",
+          "current": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "candidate": {
+            "composite": -0.1033,
+            "rank_ic": -0.2524,
+            "ic": -0.2059,
+            "direction_accuracy": 0.3818,
+            "sharpe": -9.0389,
+            "max_drawdown": -0.3094,
+            "process_score": 0.8517,
+            "n_scored": 83,
+            "tokens": 28998
+          },
+          "deltas": {
+            "composite": 0.0,
+            "rank_ic": 0.0,
+            "direction_accuracy": 0.0,
+            "max_drawdown": 0.0,
+            "process_score": 0.0
+          },
+          "skill_diff": {
+            "version": [
+              "v0",
+              "v0"
+            ],
+            "weights": {},
+            "regime_multipliers": {}
+          },
+          "memory_added": []
+        }
+      ],
+      "attribution_history": [
+        {
+          "window": "evolution",
+          "n_tasks": 176,
+          "n_errors": 55,
+          "feature_corr": {
+            "mom60": -0.0305,
+            "rsi14": 0.0078,
+            "rel_sector_20": -0.0965,
+            "mom5": 0.1339,
+            "bench_mom20": 0.0923,
+            "ma60_gap": -0.0777,
+            "sector_mom20": 0.004,
+            "mom20": -0.0815,
+            "ma20_gap": 0.0326,
+            "vol20": -0.0109,
+            "dd20": 0.0084,
+            "rel_bench_20": -0.1143
+          },
+          "regime_stats": {
+            "down": {
+              "n": 48,
+              "direction_accuracy": 0.5581395348837209
+            },
+            "range": {
+              "n": 92,
+              "direction_accuracy": 0.5263157894736842
+            },
+            "up": {
+              "n": 36,
+              "direction_accuracy": 0.6666666666666666
+            }
+          },
+          "buckets": [
+            {
+              "regime": "down",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 20,
+              "win_rate": 0.55,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 31,
+              "win_rate": 0.6452,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 29,
+              "win_rate": 0.3448,
+              "signal_sign": 1
+            },
+            {
+              "regime": "range",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 20,
+              "win_rate": 0.45,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": ">",
+                "value": 0.08
+              },
+              "label": "20日动量>8%",
+              "support": 25,
+              "win_rate": 0.56,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "mom20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "20日动量<-8%",
+              "support": 23,
+              "win_rate": 0.5652,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": ">",
+                "value": 0.03
+              },
+              "label": "相对基准超额>3%",
+              "support": 60,
+              "win_rate": 0.5667,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "rel_bench_20",
+                "op": "<",
+                "value": -0.03
+              },
+              "label": "相对基准超额<-3%",
+              "support": 51,
+              "win_rate": 0.4314,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "dd20",
+                "op": "<",
+                "value": -0.08
+              },
+              "label": "距20日高点回撤>8%",
+              "support": 39,
+              "win_rate": 0.4615,
+              "signal_sign": 1
+            },
+            {
+              "regime": "any",
+              "condition": {
+                "feature": "vol20",
+                "op": ">",
+                "value": 0.4
+              },
+              "label": "20日年化波动>40%",
+              "support": 32,
+              "win_rate": 0.4375,
+              "signal_sign": -1
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  },
+  "audit": {
+    "reads": 1175,
+    "violations": 0,
+    "unique_symbols": 13,
+    "purposes": [
+      "digest",
+      "feature"
+    ],
+    "symbols_with_adj_factors": 12
+  },
+  "leak_summary": {
+    "rule_baseline": 0,
+    "llm_no_update": 0,
+    "single_turn_reflection": 0,
+    "rsi_full": 0,
+    "rsi_no_memory": 0,
+    "rsi_no_skill": 0,
+    "rsi_no_feedback": 0
+  },
+  "corp_action_summary": {
+    "rule_baseline": 11,
+    "llm_no_update": 11,
+    "single_turn_reflection": 11,
+    "rsi_full": 11,
+    "rsi_no_memory": 11,
+    "rsi_no_skill": 11,
+    "rsi_no_feedback": 11
+  },
+  "llm": {
+    "calls": 3492,
+    "prompt_tokens": 1081399,
+    "completion_tokens": 190168,
+    "total_tokens": 1271567,
+    "latency_s": 428.929,
+    "avg_latency_s": 0.123,
+    "errors": 0,
+    "model": "qwen2.5:0.5b",
+    "backend": "ollama",
+    "cache_hits": 2574
+  },
+  "sample_predictions": [
+    {
+      "task_id": "test:2025-01-02:sh688981",
+      "as_of": "2025-01-02",
+      "symbol": "sh688981",
+      "sector": "科技",
+      "window": "test",
+      "direction": 1,
+      "confidence": 0.3808,
+      "score": 0.1371,
+      "thesis": "down 市场下 偏多，主导特征 rel_bench_20/mom5/mom60。",
+      "cited_features": [
+        "rel_bench_20",
+        "mom5",
+        "mom60"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": 0.1371,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sz002475",
+      "as_of": "2025-01-02",
+      "symbol": "sz002475",
+      "sector": "科技",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.8101,
+      "score": -0.2917,
+      "thesis": "down 市场下 偏空，主导特征 mom5/mom60/ma20_gap。",
+      "cited_features": [
+        "mom5",
+        "mom60",
+        "ma20_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.2917,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sh603501",
+      "as_of": "2025-01-02",
+      "symbol": "sh603501",
+      "sector": "科技",
+      "window": "test",
+      "direction": 0,
+      "confidence": 0.0369,
+      "score": -0.0133,
+      "thesis": "down 市场下 偏空，主导特征 rel_bench_20/mom60/mom20。",
+      "cited_features": [
+        "rel_bench_20",
+        "mom60",
+        "mom20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.0133,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sz000725",
+      "as_of": "2025-01-02",
+      "symbol": "sz000725",
+      "sector": "科技",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.4424,
+      "score": -0.1593,
+      "thesis": "down 市场下 偏空，主导特征 mom5/rel_bench_20/ma20_gap。",
+      "cited_features": [
+        "mom5",
+        "rel_bench_20",
+        "ma20_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.1593,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sz300750",
+      "as_of": "2025-01-02",
+      "symbol": "sz300750",
+      "sector": "新能源",
+      "window": "test",
+      "direction": 0,
+      "confidence": 0.0538,
+      "score": 0.0194,
+      "thesis": "down 市场下 偏多，主导特征 rel_sector_20/mom5/rel_bench_20。",
+      "cited_features": [
+        "rel_sector_20",
+        "mom5",
+        "rel_bench_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": 0.0194,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sz002594",
+      "as_of": "2025-01-02",
+      "symbol": "sz002594",
+      "sector": "新能源",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.9464,
+      "score": -0.3407,
+      "thesis": "down 市场下 偏空，主导特征 mom60/mom5/mom20。",
+      "cited_features": [
+        "mom60",
+        "mom5",
+        "mom20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.3407,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sh601012",
+      "as_of": "2025-01-02",
+      "symbol": "sh601012",
+      "sector": "新能源",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.7937,
+      "thesis": "down 市场下 偏空，主导特征 mom20/rel_bench_20/mom5。",
+      "cited_features": [
+        "mom20",
+        "rel_bench_20",
+        "mom5"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.7937,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sz300274",
+      "as_of": "2025-01-02",
+      "symbol": "sz300274",
+      "sector": "新能源",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.7931,
+      "thesis": "down 市场下 偏空，主导特征 mom20/mom60/rel_bench_20。",
+      "cited_features": [
+        "mom20",
+        "mom60",
+        "rel_bench_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.7931,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sh600519",
+      "as_of": "2025-01-02",
+      "symbol": "sh600519",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.6931,
+      "score": -0.2495,
+      "thesis": "down 市场下 偏空，主导特征 mom5/mom60/ma20_gap。",
+      "cited_features": [
+        "mom5",
+        "mom60",
+        "ma20_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.2495,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sz000858",
+      "as_of": "2025-01-02",
+      "symbol": "sz000858",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.578,
+      "thesis": "down 市场下 偏空，主导特征 mom20/mom5/rel_bench_20。",
+      "cited_features": [
+        "mom20",
+        "mom5",
+        "rel_bench_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.578,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sh600887",
+      "as_of": "2025-01-02",
+      "symbol": "sh600887",
+      "sector": "消费",
+      "window": "test",
+      "direction": 1,
+      "confidence": 0.7789,
+      "score": 0.2804,
+      "thesis": "down 市场下 偏多，主导特征 rel_bench_20/mom60/rel_sector_20。",
+      "cited_features": [
+        "rel_bench_20",
+        "mom60",
+        "rel_sector_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": 0.2804,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-02:sh603288",
+      "as_of": "2025-01-02",
+      "symbol": "sh603288",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.8969,
+      "score": -0.3229,
+      "thesis": "down 市场下 偏空，主导特征 mom5/mom20/ma20_gap。",
+      "cited_features": [
+        "mom5",
+        "mom20",
+        "ma20_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.3229,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sh688981",
+      "as_of": "2025-01-16",
+      "symbol": "sh688981",
+      "sector": "科技",
+      "window": "test",
+      "direction": 1,
+      "confidence": 1.0,
+      "score": 0.6546,
+      "thesis": "down 市场下 偏多，主导特征 mom20/rel_bench_20/rel_sector_20。",
+      "cited_features": [
+        "mom20",
+        "rel_bench_20",
+        "rel_sector_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": 0.6546,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sz002475",
+      "as_of": "2025-01-16",
+      "symbol": "sz002475",
+      "sector": "科技",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.762,
+      "score": -0.2743,
+      "thesis": "down 市场下 偏空，主导特征 mom60/rel_sector_20/mom20。",
+      "cited_features": [
+        "mom60",
+        "rel_sector_20",
+        "mom20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.2743,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sh603501",
+      "as_of": "2025-01-16",
+      "symbol": "sh603501",
+      "sector": "科技",
+      "window": "test",
+      "direction": 0,
+      "confidence": 0.007,
+      "score": -0.0025,
+      "thesis": "down 市场下 偏空，主导特征 rel_bench_20/mom60/mom5。",
+      "cited_features": [
+        "rel_bench_20",
+        "mom60",
+        "mom5"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.0025,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sz000725",
+      "as_of": "2025-01-16",
+      "symbol": "sz000725",
+      "sector": "科技",
+      "window": "test",
+      "direction": 0,
+      "confidence": 0.2761,
+      "score": -0.0994,
+      "thesis": "down 市场下 偏空，主导特征 rel_sector_20/rel_bench_20/mom20。",
+      "cited_features": [
+        "rel_sector_20",
+        "rel_bench_20",
+        "mom20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.0994,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sz300750",
+      "as_of": "2025-01-16",
+      "symbol": "sz300750",
+      "sector": "新能源",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.3836,
+      "thesis": "down 市场下 偏空，主导特征 mom20/rel_bench_20/ma20_gap。",
+      "cited_features": [
+        "mom20",
+        "rel_bench_20",
+        "ma20_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.3836,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sz002594",
+      "as_of": "2025-01-16",
+      "symbol": "sz002594",
+      "sector": "新能源",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.6633,
+      "score": -0.2388,
+      "thesis": "down 市场下 偏空，主导特征 mom60/mom20/ma60_gap。",
+      "cited_features": [
+        "mom60",
+        "mom20",
+        "ma60_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.2388,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sh601012",
+      "as_of": "2025-01-16",
+      "symbol": "sh601012",
+      "sector": "新能源",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.4704,
+      "thesis": "down 市场下 偏空，主导特征 mom20/mom60/rel_bench_20。",
+      "cited_features": [
+        "mom20",
+        "mom60",
+        "rel_bench_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.4704,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sz300274",
+      "as_of": "2025-01-16",
+      "symbol": "sz300274",
+      "sector": "新能源",
+      "window": "test",
+      "direction": 0,
+      "confidence": 0.2347,
+      "score": -0.0845,
+      "thesis": "down 市场下 偏空，主导特征 mom60/ma60_gap/rel_sector_20。",
+      "cited_features": [
+        "mom60",
+        "ma60_gap",
+        "rel_sector_20"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.0845,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sh600519",
+      "as_of": "2025-01-16",
+      "symbol": "sh600519",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.4244,
+      "thesis": "down 市场下 偏空，主导特征 mom20/rel_bench_20/mom60。",
+      "cited_features": [
+        "mom20",
+        "rel_bench_20",
+        "mom60"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.4244,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sz000858",
+      "as_of": "2025-01-16",
+      "symbol": "sz000858",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.5335,
+      "thesis": "down 市场下 偏空，主导特征 mom20/rel_bench_20/mom60。",
+      "cited_features": [
+        "mom20",
+        "rel_bench_20",
+        "mom60"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.5335,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sh600887",
+      "as_of": "2025-01-16",
+      "symbol": "sh600887",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 0.4379,
+      "score": -0.1576,
+      "thesis": "down 市场下 偏空，主导特征 mom20/rel_sector_20/mom5。",
+      "cited_features": [
+        "mom20",
+        "rel_sector_20",
+        "mom5"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.1576,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    },
+    {
+      "task_id": "test:2025-01-16:sh603288",
+      "as_of": "2025-01-16",
+      "symbol": "sh603288",
+      "sector": "消费",
+      "window": "test",
+      "direction": -1,
+      "confidence": 1.0,
+      "score": -0.6123,
+      "thesis": "down 市场下 偏空，主导特征 mom20/rel_bench_20/ma20_gap。",
+      "cited_features": [
+        "mom20",
+        "rel_bench_20",
+        "ma20_gap"
+      ],
+      "risk_flag": false,
+      "skill_version": "v0",
+      "memory_ids": [],
+      "skill_score": -0.6123,
+      "llm_score": 0.0,
+      "memory_delta": 0.0,
+      "llm_direction": null,
+      "reflection_used": false,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_s": 0.0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "card_id": "R1-01",
+    "regime": "range",
+    "scope": "global",
+    "condition": {
+      "feature": "dd20",
+      "op": "<",
+      "value": -0.08
+    },
+    "action": "avoid_long",
+    "strength": 0.15,
+    "support": 0,
+    "win_rate": 0.5,
+    "evidence_window": "none",
+    "text": "无证据随机卡片（距20日高点回撤>8%）。",
+    "version_added": "v1"
+  }
+]
