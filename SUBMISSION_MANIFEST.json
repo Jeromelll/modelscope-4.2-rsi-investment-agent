@@ -1,8 +1,8 @@
 {
  "project": "魔搭 AI 公开赛 2027 · 课题 4.2 · RSI 股票投研智能体",
- "git_head": "3c45c208efe9ed735735408df2f459bdd914ed4f",
+ "git_head": "01609d524d4ffab54bfd57b2409525eb5ee48418",
  "n_files": 203,
- "total_bytes": 12428780,
+ "total_bytes": 12430463,
  "files": [
   {
    "path": ".gitignore",
@@ -21,8 +21,8 @@
   },
   {
    "path": "README.md",
-   "size": 14307,
-   "sha256": "e5b2b92b6a4ec788191fe21fc0d789e728f3392a0bdf0334115f496bd3b5eaea"
+   "size": 15564,
+   "sha256": "e7555de53b40415dba66e4263084d832d8cc2a43a8685b5014fc78cc88e5e4d3"
   },
   {
    "path": "SUBMISSION.md",
@@ -31,8 +31,8 @@
   },
   {
    "path": "SUBMISSION_MANIFEST.json",
-   "size": 30942,
-   "sha256": "d8362dcfbadb88c88d0829ede7794cf197b9697e23342f6315abbb114deb88ca"
+   "size": 31368,
+   "sha256": "7aa59d747cec00b313785c35876e4b996d68606581eb5e0fb77098cdb13427c5"
   },
   {
    "path": "configs/mvp_pool.json",

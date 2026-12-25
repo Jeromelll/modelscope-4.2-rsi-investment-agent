@@ -133,24 +133,36 @@ python3 scripts/run_experiment.py --base-url https://api-inference.modelscope.cn
 
 ```
 rules.md                    官方规则摘录 + 六条硬性资格核验 + 4.2 课题全文要点
-README.md                   本文件
+README.md                   本文件（安装 / 复现 / 结论 / 目录结构 / Open in ModelScope 徽章）
+SUBMISSION.md               提交包说明（交付物对照、复现步骤、待办）
+SUBMISSION_MANIFEST.json    提交包清单（203 个文件 + sha256）
 LICENSE / NOTICE            Apache-2.0（代码）+ CC BY 4.0（文档）+ 数据边界声明
-configs/pool.json           股票池、窗口、预算（Token/温度/种子/成本）
+docs/EVAL_PROTOCOL.md       数据边界、PIT 财报/公告规则、过程评分、验证门、显著性判定
+configs/pool.json           24 只完整池 + 窗口 + 预算 + 验证门参数
+configs/mvp_pool.json       12 只 MVP 池（阶段一对比用）
 src/data.py                 PIT 行情仓库（新浪免费源 + 复权因子 + 访问审计）
 src/features.py             确定性特征（动量/RSI/波动/均线偏离/相对强弱/市场状态）
+src/fundamentals.py         PIT 财报与公告层（东方财富财报/业绩预告 + 巨潮公告；首次披露日口径）
 src/llm.py                  OpenAI 兼容客户端（Ollama 免费 / ModelScope API-Inference 可选）+ 落盘缓存
-src/tasks.py                标准化任务包、三窗口切分、开盘价结算标签
+src/tasks.py                标准化任务包、三窗口切分、开盘价结算标签、财报/事件特征
 src/agent.py                股票专家 Agent（Skill/Memory 注入、结构化输出、单任务内反思对照）
 src/verifier.py             确定性过程评分（时效性 / 数值核验 / 逻辑一致性 / 引用存在性）
 src/rsi.py                  受控 RSI 循环、候选提出、验证门、版本化与消融变体
-src/backtest.py             方向准确率 / IC / RankIC / 夏普 / 最大回撤 / 换手 / 切片统计
+src/backtest.py             方向准确率 / IC / RankIC / 夏普 / 最大回撤 / 换手 / 切片统计 / 显著性检验
 src/reporting.py            实验报告（Markdown）与离线演示页（HTML+内联 SVG）
 scripts/fetch_data.py       拉取公开行情与复权因子
+scripts/fetch_fundamentals.py 拉取 PIT 财报与公告缓存
 scripts/run_experiment.py   端到端实验入口
+scripts/demo_predict.py     单任务预测演示（特征 → 技能/记忆 → 预测 → 过程评分）
+scripts/reproduce.sh        一键复现（38 项单测 + 规则基线 + 两套全池 LLM 实验）
+scripts/compare_runs.py     多运行结果对比（MVP vs 全池、有/无财报）
+scripts/build_studio_demo.py 生成魔搭创空间静态 Demo（studio/）
+scripts/build_manifest.py   生成提交包清单（sha256）
+studio/                     魔搭创空间静态演示页（index.html + README.md）
 tests/                      38 项单元测试（防前视、PIT 财报、特征、过程评分、回测、验证门、显著性）
-data/cache/                 公开行情缓存（可离线复现）
-experiments/                实验产物（报告、指标、演示页、LLM 缓存）
-versions/                   RSI 版本差异与接纳/回滚决策日志
+data/cache/                 公开行情（24 只 + 沪深300）、PIT 财报（1,357 条）、公告（11,382 条）缓存
+experiments/                实验报告与产物（FULLPOOL_REPORT.md、fullpool-*、mvp-*、llm_cache.jsonl）
+versions/                   RSI 版本差异与接纳/回滚决策日志（rsi_journal.jsonl）
 ```
 
 ## 7. 发布状态与后续事项
