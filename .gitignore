@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 experiments/*/predictions_full.jsonl
 logs/
+
+docs/proof/
